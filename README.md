@@ -1,96 +1,98 @@
-🎙️ Intelligent Voice Bot for Customer Interaction
+# 🎙️ Intelligent Voice Bot for Customer Interaction
 
-A full-stack AI Voice Assistant built with Python and Streamlit, capable of handling customer queries in real-time using Google Gemini (LLM) for intelligence, Google Speech-to-Text for hearing, and gTTS for speaking.
+A full-stack AI Voice Assistant capable of handling customer queries in real-time. It leverages Google Gemini 2.5 Flash for high-speed intelligence, Google Speech-to-Text for transcription, and gTTS for voice synthesis.
 
-🚀 Project Objective
+## 📑 Table of Contents
+- [Project Objective](#-project-objective)
+- [Key Features](#-key-features)
+- [Tech Stack](#-tech-stack)
+- [Installation & Setup](#-installation--setup)
+- [How to Use](#-how-to-use)
+- [System Architecture](#-system-architecture)
 
-Develop a voice bot capable of handling basic customer queries (specifically banking scenarios) leveraging NLP and Speech-to-Text/Text-to-Speech systems.
+## 🎯 Project Objective
 
-✨ Key Features
+To develop an intelligent voice bot capable of handling basic banking customer queries (e.g., balance checks, support) by integrating:
 
-🗣️ Speech-to-Text (STT):
+- **Speech-to-Text (STT)** for hearing.
+- **Natural Language Understanding (NLU)** for thinking.
+- **Text-to-Speech (TTS)** for speaking.
+- **Backend Database** for retrieving real-time user data.
 
-Browser Mode: Records audio directly from the browser (works on mobile/cloud).
+## ✨ Key Features
 
-Local Mic Mode: Connects to specific hardware microphones for high-fidelity local testing.
+### 🗣️ 1. Multi-Mode Speech Recognition
+- **Browser Mode**: Uses the native browser microphone API (via Streamlit) for easy testing on any device.
+- **Local Mic Mode**: Connects directly to hardware microphones (via PyAudio) for high-fidelity input.
 
-🧠 Natural Language Understanding (NLU):
+### 🧠 2. Advanced NLU with Gemini
+- Powered by Google Gemini 2.5 Flash for ultra-low latency responses.
+- **Function Calling**: The AI doesn't just chat; it intelligently queries a mock SQL database to fetch exact account details when asked "What is my balance?".
 
-Powered by Google Gemini 1.5 Flash (via google-generativeai).
+### 🔊 3. Auto-Playing Responses
+- Generated text is instantly converted to speech.
+- Audio plays automatically using Streamlit's native media player capabilities.
 
-Automatic Function Calling: The AI intelligently queries a mock SQL database to fetch real account balances when asked.
+### 📊 4. Analytics Dashboard
+- Visualizes interaction metrics (Latency, Intent usage).
+- Logs every conversation for review.
 
-🔊 Text-to-Speech (TTS):
+## 🛠️ Tech Stack
 
-Converts AI text responses into audio automatically using Google Text-to-Speech (gTTS).
+| Component | Technology | Description |
+|-----------|------------|-------------|
+| Frontend | Streamlit | Interactive Web UI and Audio Recorder. |
+| LLM | Google Gemini 2.5 Flash | Logic, Reasoning, and Tool Use. |
+| STT | SpeechRecognition | Converts User Audio (.wav) to Text. |
+| TTS | gTTS | Google Text-to-Speech for audio output. |
+| Database | SQLite | Lightweight SQL DB for user data and logs. |
 
-Auto-play: Responses play immediately after generation.
+## ⚙️ Installation & Setup
 
-📊 Analytics Dashboard:
-
-Tracks user interactions, intent usage, and latency metrics in a dedicated dashboard tab.
-
-💾 Backend Integration:
-
-Uses SQLite to mock a banking database (User Data & Transaction Logs).
-
-🛠️ Tech Stack
-
-Frontend: Streamlit
-
-AI Model: Google Gemini 1.5 Flash / Pro
-
-Audio Processing: SpeechRecognition, PyAudio
-
-Data Handling: Pandas, SQLite
-
-⚙️ Installation & Setup
-
-1. Clone the Repository
-
-git clone <your-repo-link>
-cd <repo-name>
-
-
-2. Install Dependencies
-
+### 1. Clone the Repository
+```bash
+git clone https://github.com/Shubham2005/voice-bot
+cd voice-bot
+```
+### 2. Install Dependencies
+```bash
 pip install -r requirements.txt
+```
+**Note:** If you are on Linux/Mac, you may need to install portaudio for microphone support:
 
+- **Mac**: `brew install portaudio`
+- **Linux**: `sudo apt-get install python3-pyaudio`
 
-(Note: If you are on Linux/Mac, you might need to install portaudio for PyAudio support: sudo apt-get install python3-pyaudio or brew install portaudio).
+### 3. Configure API Key
 
-3. Configure API Key
-
-Create a .env file in the root directory and add your Google Gemini API key:
-
+Create a `.env` file in the root directory and add your Google API key:
+```bash
 GOOGLE_API_KEY="AIzaSy......"
-
-
-4. Run the Application
-
+```
+### 4. Run the Application
+```bash
 streamlit run voice_bot_app.py
+```
+## 🚀 How to Use
 
+- **Select Model**: The app defaults to `gemini-2.5-flash` for the best balance of speed and cost.
 
-🖥️ How to Use
+- **Choose Audio Source**:
+  - **Web Browser (Default)**: Click the microphone icon to record. Great for quick tests.
+  - **Local Microphone**: Select your specific headset or mic from the dropdown for better quality.
 
-Select Model: Choose gemini-2.5-flash (fastest) or gemini-1.5-pro (smarter) from the sidebar.
+- **Test Interactions**:
+  - **Say**: "What is my account balance?" (Tests Database Tool)
+  - **Say**: "Tell me a joke." (Tests General AI)
 
-Choose Audio Source:
+## 🧠 System Architecture
 
-Web Browser: Recommended for quick testing. Click "Record", speak, and then click "Process Recording".
-
-Local Microphone: Select your specific microphone device and record directly.
-
-Ask Questions:
-
-"What is my account balance?" (Triggers Database Tool)
-
-"Who are you?" (General Chat)
-
-"Tell me a joke about finance."
-
-📊 Architecture
-
-User Audio -> [SpeechRecognition] -> Text -> [Gemini LLM] <-> [SQLite DB] -> Response Text -> [gTTS] -> Audio Playback
-
-Submitted as part of the AI Intern Project Assignment.
+```mermaid
+graph LR
+    A[User Audio] -->|Microphone| B(Speech-to-Text)
+    B -->|Text Query| C{Gemini 2.5 Flash}
+    C -- "Function Call" --> D[(SQLite DB)]
+    D -- "Account Data" --> C
+    C -->|Final Response| E[Text-to-Speech]
+    E -->|Audio Playback| F[User]
+```
